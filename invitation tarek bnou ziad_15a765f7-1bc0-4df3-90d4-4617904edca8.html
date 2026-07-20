@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitation - Naissance de Ziad</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#090909,#1b1b1b);
+color:#f6e6b4;
+overflow-x:hidden;
+}
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+.hero h1{
+font-family:Cinzel,serif;
+font-size:58px;
+letter-spacing:6px;
+margin-bottom:20px;
+text-shadow:0 0 20px rgba(255,215,0,.4);
+}
+.hero p{max-width:700px;font-size:20px;color:#eee;margin-bottom:35px}
+.btn{
+padding:18px 40px;
+background:linear-gradient(45deg,#b8860b,#f5d76e);
+border:none;border-radius:40px;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+.btn:hover{transform:scale(1.06)}
+.card{
+max-width:900px;
+margin:40px auto;
+padding:45px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,215,0,.35);
+border-radius:25px;
+box-shadow:0 0 30px rgba(255,215,0,.15);
+}
+h2{
+font-family:Cinzel,serif;
+font-size:42px;
+text-align:center;
+margin-bottom:25px;
+}
+.info{
+font-size:20px;
+line-height:2;
+text-align:center;
+}
+.gold{color:#ffd86b}
+footer{
+text-align:center;
+padding:50px;
+font-size:18px;
+}
+canvas{
+position:fixed;inset:0;pointer-events:none;
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<section class="hero">
+<h1>Bienvenue</h1>
+<p>Vous êtes chaleureusement invité à célébrer avec nous la naissance de notre fils.</p>
+<button class="btn" onclick="document.getElementById('invitation').scrollIntoView({behavior:'smooth'})">Ouvrir l'invitation</button>
+</section>
+
+<section class="card" id="invitation">
+<h2>بسم الله الرحمن الرحيم</h2>
+
+<div class="info">
+<p>La <span class="gold">Famille Mendas</span></p>
+<br>
+<p><strong>M. Tarek Bnou Ziad Mendas</strong></p>
+<p>a le plaisir de vous inviter à partager un déjeuner familial organisé à l'occasion de la naissance de son fils</p>
+
+<h2 style="margin-top:35px;">ZIAD</h2>
+
+<p>📅 <strong>Samedi 25 juillet 2026</strong></p>
+<p>🕛 À partir de <strong>12h00</strong></p>
+<p>📍 Salle des fêtes <strong>Seradji</strong> – Mascara</p>
+
+<br>
+
+<p>Votre présence sera pour nous un immense honneur et contribuera à notre bonheur en ce jour si particulier.</p>
+
+<br><br>
+
+<a class="btn" href="https://www.google.com/maps/search/Salle+des+f%C3%AAtes+Seradji+Mascara" target="_blank">Voir l'itinéraire</a>
+
+</div>
+</section>
+
+<footer>
+✨ Nous serons honorés de votre présence ✨<br><br>
+<b>Famille Mendas</b>
+</footer>
+
+<script>
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+resize();addEventListener("resize",resize);
+const p=[...Array(120)].map(()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,s:Math.random()*1+.2}));
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#FFD700";
+p.forEach(o=>{
+ctx.beginPath();
+ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
+ctx.fill();
+o.y+=o.s;
+if(o.y>canvas.height){o.y=-5;o.x=Math.random()*canvas.width;}
+});
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
